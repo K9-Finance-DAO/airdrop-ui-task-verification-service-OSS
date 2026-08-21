@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  task-verification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: task-verification-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./.env:/app/.env:ro
+    # If you need to expose any ports, uncomment and modify the following
+    # ports:
+    #   - "3000:3000"
